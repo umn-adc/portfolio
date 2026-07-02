@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * Neutral elegance palette: #FFDBBB · #CCBEB1 · #997E67 · #664930
+ * Text tones are darkened in-family so body copy stays WCAG-readable
+ * on the cream background.
+ */
+@theme {
+  --color-bg: #fbf6ef;
+  --color-surface: #f4ebe0;
+  --color-card: #fffdfa;
+  --color-line: #e3d7c8;
+  --color-body: #6b5744;
+  --color-bright: #33241a;
+  --color-accent: #664930;
+  --color-accent-2: #85684d;
+  --color-peach: #ffdbbb;
+  --color-stone: #ccbeb1;
+  --color-taupe: #997e67;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-peach);
+  color: var(--color-bright);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-taupe);
+}
+
+/* Subtle background grid used in the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(102 73 48 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(102 73 48 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-taupe), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
